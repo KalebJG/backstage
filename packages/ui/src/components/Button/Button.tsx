@@ -53,17 +53,18 @@ import { ButtonDefinition } from './definition';
  */
 export const Button = forwardRef(
   (props: ButtonProps, ref: Ref<HTMLButtonElement>) => {
-    const { ownProps, restProps, dataAttributes } = useDefinition(
+    const { ownProps, restProps, dataAttributes, utilityStyle } = useDefinition(
       ButtonDefinition,
       props,
     );
-    const { classes, iconStart, iconEnd, loading, children } = ownProps;
+    const { classes, iconStart, iconEnd, loading, children, style } = ownProps;
 
     return (
       <RAButton
         className={classes.root}
         ref={ref}
         isPending={loading}
+        style={{ ...style, ...utilityStyle }}
         {...dataAttributes}
         {...restProps}
       >
